@@ -73,3 +73,21 @@ func Reduce[T any](slice []T, callback func(accumulator T, currentValue T, index
 
 	return finalValue
 }
+
+func Every[T any](slice []T, callback func(elem T, index int) bool) bool {
+	if len(slice) == 0 {
+		return true
+	}
+
+	isAlltrue := false
+
+	for i, v := range slice {
+		if !callback(v, i) {
+			return false
+		}
+
+		isAlltrue = true
+	}
+
+	return isAlltrue
+}
