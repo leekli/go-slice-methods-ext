@@ -1,6 +1,6 @@
 # go-slice-methods-ext
 
-A small, zero-dependency package that brings the familiar JavaScript-style Array Methods such as `ForEach`, `Map` and `Filter` to Go slices.
+A small, zero-dependency package that brings the familiar JavaScript-style Array Methods such as `ForEach`, `Map` and `Filter` [etc] to Go slices.
 
 Inspired by the [MDN Array methods](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array).
 
@@ -13,11 +13,9 @@ This package provides generic helpers that mirror the most commonly used JavaScr
 - **Map** – transform every element into a new value (same type)
 - **Filter** – keep only the elements that pass a test
 - **Reduce** – reduces all elements of a slice into a single value
+- **Every** – reduces true is all elements of slice satisify condition, otherwise false
 
 They work with any slice type using Go generics.
-
-> **Important note about `Map`**
-> Unlike JavaScript’s `Array.prototype.map`, this implementation always returns a slice of the **same** element type.
 
 ## Installation
 
@@ -125,6 +123,9 @@ Creates a new slice by calling the callback on every element.
 
 The new slice has the same length and the same element type.
 
+> **Important note about `Map`**
+> Unlike JavaScript’s `Array.prototype.map`, this implementation always returns a slice of the **same** element type.
+
 **Example**
 
 ```go
@@ -176,6 +177,38 @@ totalSum := methods.Reduce(nums, func(accumulator int, currentValue int, _ int) 
 }, initialValue)
 
 // totalSum is 10
+```
+
+### Every
+
+```go
+func Every[T any](slice []T, callback func(elem T, index int) bool) bool
+```
+
+The every() method of slice instances returns false if it finds an element in the slice that does not satisfy the provided testing function. Otherwise, it returns true.
+
+**Example**
+
+```go
+nums := []int{1, 2, 3, 4}
+
+allBelow5 := methods.Every(nums, func(num int, _ int) bool {
+    return num < 5
+})
+
+// allBelow5 is `true`
+```
+
+**Example**
+
+```go
+nums := []int{2, 4, 6, 8, 10, 12}
+
+allBelow10 := methods.Every(nums, func(num int, _ int) bool {
+    return num <= 10
+})
+
+// allBelow10 is `false`
 ```
 
 ---
