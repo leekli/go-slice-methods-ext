@@ -13,7 +13,7 @@ This package provides generic helpers that mirror the most commonly used JavaScr
 - **Map** – transform every element into a new value (same type)
 - **Filter** – keep only the elements that pass a test
 - **Reduce** – reduces all elements of a slice into a single value
-- **Every** – reduces true is all elements of slice satisify condition, otherwise false
+- **Every** – returns true if all elements of slice satisify condition passed in, otherwise false
 
 They work with any slice type using Go generics.
 
